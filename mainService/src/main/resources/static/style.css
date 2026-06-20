@@ -1,0 +1,271 @@
+/* Общие стили для UI */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    padding: 40px 50px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Заголовки */
+h1 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 25px;
+    border-bottom: 3px solid #4CAF50;
+    padding-bottom: 12px;
+}
+
+/* Убираем background-image из h3, теперь используется отдельный div */
+h3 {
+    margin: 0;
+    padding: 0;
+    background-image: none;
+    font-size: 24px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+/* Стиль для заголовка с иконкой */
+.clients-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    padding: 0;
+}
+
+.clients-header img {
+    width: 28px;
+    height: auto;
+    display: block;
+}
+
+/* Таблица клиентов */
+.clients {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 25px;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.clients th,
+.clients td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.clients th {
+    background-color: #f1f3f5;
+    color: #495057;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.clients tr:last-child td {
+    border-bottom: none;
+}
+
+.clients tr:hover {
+    background-color: #f8f9fa;
+    transition: background-color 0.2s ease;
+}
+
+/* Кнопки */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 24px;
+    background-color: #4CAF50;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    border: none;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 4px rgba(76, 175, 80, 0.2);
+}
+
+.btn:hover {
+    background-color: #43a047;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    box-shadow: 0 2px 4px rgba(220, 53, 69, 0.2);
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+    box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+}
+
+/* Формы */
+form {
+    background: white;
+    padding: 30px 35px 35px 35px;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    max-width: 500px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.row:last-of-type {
+    margin-bottom: 0;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 5px;
+}
+
+label {
+    display: inline-block;
+    width: 100px;
+    font-weight: 500;
+    color: #495057;
+    flex-shrink: 0;
+}
+
+input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1.5px solid #dee2e6;
+    border-radius: 6px;
+    font-size: 15px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    background-color: #fff;
+    min-width: 0;
+}
+
+input:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.15);
+}
+
+input[readonly] {
+    background: #e9ecef;
+    cursor: not-allowed;
+}
+
+/* Ошибки */
+.error-box {
+    border-left: 4px solid #dc3545;
+    background: #fff5f5;
+    padding: 16px 20px;
+    border-radius: 6px;
+    margin-bottom: 25px;
+    box-shadow: 0 1px 4px rgba(220, 53, 69, 0.1);
+}
+
+.error-box pre {
+    margin: 0;
+    white-space: pre-wrap;
+    color: #721c24;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 15px;
+}
+
+.error-title {
+    background-image: none !important;
+    padding-left: 0 !important;
+    color: #dc3545;
+    font-size: 24px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    body {
+        padding: 20px;
+    }
+
+    .clients th,
+    .clients td {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    .row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    label {
+        width: auto;
+        margin-bottom: 6px;
+    }
+
+    form {
+        padding: 20px 20px 25px 20px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        margin-top: 20px;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .clients-header img {
+        width: 22px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .clients-header h3 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .clients {
+        font-size: 13px;
+    }
+
+    .clients th,
+    .clients td {
+        padding: 8px 10px;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+}

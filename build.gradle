@@ -1,5 +1,15 @@
 plugins {
-    id 'java'
+    id 'java'                           // нужен только в корне для toolchain
+}
+
+// <<< НАСТРОЙКА TOOLCHAIN ДЛЯ ВСЕХ ПОДПРОЕКТОВ >>>
+subprojects {
+    apply plugin: 'java'               // гарантируем, что каждый подпроект имеет java‑plugin
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(17)   // <-- Java 17
+        }
+    }
 }
 
 group 'ru.easyum'

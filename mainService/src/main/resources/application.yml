@@ -1,7 +1,42 @@
 spring:
   rabbitmq:
-    addresses: "localhost"
-
+    host: rabbitmq
+    port: 5672
+    username: guest
+    password: guest
     listener:
       simple:
         default-requeue-rejected: false
+
+  amqp:
+    deserialization:
+      trust:
+        all: true
+
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+rabbitmq:
+  exchange: client.exchange
+  queues:
+    named:
+      in: client.named.in
+      out: client.named.out
+    approval:
+      in: client.approval
+    result:
+      out: client.result
+    dlq:
+      name: client.dlq
+
+logging:
+  level:
+    ru.easyum: DEBUG
+    org.springframework.amqp: DEBUG

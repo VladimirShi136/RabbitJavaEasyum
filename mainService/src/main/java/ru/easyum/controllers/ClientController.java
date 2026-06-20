@@ -9,7 +9,6 @@ import org.springframework.web.servlet.view.RedirectView;
 import ru.easyum.domain.Client;
 import ru.easyum.services.ClientService;
 
-
 import java.util.List;
 
 @Controller
@@ -39,5 +38,4 @@ public class ClientController {
         clientService.saveAndSendForApprove(client);
         return new RedirectView("/", true);
     }
-
 }

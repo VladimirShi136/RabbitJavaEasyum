@@ -1,0 +1,28 @@
+spring:
+  rabbitmq:
+    host: rabbitmq
+    port: 5672
+    username: guest
+    password: guest
+    listener:
+      simple:
+        default-requeue-rejected: false
+
+  amqp:
+    deserialization:
+      trust:
+        all: true
+
+rabbitmq:
+  exchange: client.exchange
+  queues:
+    named:
+      in: client.named.in
+      out: client.named.out
+    approval:
+      in: client.approval
+
+logging:
+  level:
+    ru.easyum: DEBUG
+    org.springframework.amqp: DEBUG

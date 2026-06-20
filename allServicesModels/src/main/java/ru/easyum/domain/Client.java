@@ -1,14 +1,16 @@
 package ru.easyum.domain;
 
 import jakarta.persistence.*;
+import java.io.Serializable;
 
 @Entity
 @Table(name = "clients")
-public class Client {
+public class Client implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;  // Изменено с long на Long
 
     @Column(name = "client_name")
     private String name;
@@ -17,18 +19,17 @@ public class Client {
     @Enumerated(value = EnumType.STRING)
     private VerificationStatus verificationStatus;
 
-    public Client(){
+    public Client() {
         this.verificationStatus = VerificationStatus.IN_PROGRESS;
     }
 
-    public Client(long id, String name) {
+    public Client(Long id, String name) {
         this.id = id;
         this.name = name;
         this.verificationStatus = VerificationStatus.IN_PROGRESS;
     }
 
-
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
@@ -36,7 +37,7 @@ public class Client {
         return name;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -50,5 +51,14 @@ public class Client {
 
     public void setVerificationStatus(VerificationStatus verificationStatus) {
         this.verificationStatus = verificationStatus;
+    }
+
+    @Override
+    public String toString() {
+        return "Client{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", verificationStatus=" + verificationStatus +
+                '}';
     }
 }

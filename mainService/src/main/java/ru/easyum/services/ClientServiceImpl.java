@@ -1,12 +1,13 @@
 package ru.easyum.services;
 
-
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import ru.easyum.domain.Client;
 import ru.easyum.repostory.ClientRepository;
 
 import java.util.List;
 
+@Slf4j
 @Service
 public class ClientServiceImpl implements ClientService {
 
@@ -29,26 +30,17 @@ public class ClientServiceImpl implements ClientService {
     }
 
     @Override
-    public Client saveAndSendForApprove(Client client) {
-        var savedClient = save(client);
-        rabbitMqService.sendClientCreatedEvent(savedClient);
-        return savedClient;
+    public void saveAndSendForApprove(Client client) {
+        log.info("[mainService] сохраняем клиента и отправляем на проверку: {}", client);
+        // сохраняем клиента в БД
+        clientRepository.save(client);
+        // отправляем в очередь namedService
+        rabbitMqService.sendClientToNamed(client);
     }
 
-
-
-
-
-
-
-
-
-
     @Override
-    public Client saveAndSendForApproveAndWait(Client client) {
-        var savedClient = save(client);
-        savedClient = rabbitMqService.sendClientCreatedEventAndWait(savedClient);
-        savedClient = save(savedClient);
-        return savedClient;
+    public void deleteById(Long id) {
+        log.info("[mainService] удаляем клиента с id: {}", id);
+        clientRepository.deleteById(id);
     }
 }

@@ -1,14 +1,13 @@
 package ru.easyum.services;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Service;
 import ru.easyum.domain.Client;
 
-
+@Slf4j
 @Service
 public class RabbitMqService {
-
-    public static final String MAIN_EXCHANGE = "main-exchange";
 
     private final RabbitTemplate rabbitTemplate;
 
@@ -17,6 +16,14 @@ public class RabbitMqService {
     }
 
     public void sendClientApprovedEvent(Client client) {
-        rabbitTemplate.convertAndSend("clients.approval_result", client);
+        // Отправляем в namedService (через очередь client.named.out)
+        rabbitTemplate.convertAndSend("client.exchange", "client.named.out", client);
+        log.info("[approvalService] отправлен в namedService: {}", client);
+    }
+
+    public void sendToDeadLetterQueue(Client client) {
+        // Отправляем в DLQ
+        rabbitTemplate.convertAndSend("dead-letter-exchange", "", client);
+        log.info("[approvalService] отправлен в DLQ: {}", client);
     }
 }
